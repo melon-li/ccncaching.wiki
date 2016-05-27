@@ -8,11 +8,8 @@ Installation
 1、download ns-3.18.1:
 
 `wget https://www.nsnam.org/release/ns-allinone-3.18.1.tar.bz2
-
-tar -xvf ns-allinone-3.18.1.tar.bz2
-
+tar -xvf ns-allinone-3.18.1.tar.bz
 cd ns-allinone-3.18.1
-
 ./build.py`
 
 
