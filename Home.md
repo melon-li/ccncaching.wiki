@@ -105,4 +105,4 @@ $ CXXFLAGS="-std=c++11" LINKFLAGS="-lbf -lpthread" ./waf configure --enable-test
 $ ./waf
 ```
 #Note
-If there is not libbf library, please install it as [libbf github wiki](https://github.com/mavam/libbf)
+If there is not libbf library, please install it as [libbf github wiki](https://github.com/melon-li/libbf)
