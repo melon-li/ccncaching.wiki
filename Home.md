@@ -1,22 +1,28 @@
+#Introduction
 Welcome to the ccncaching wiki!
-# ccncaching
-cache simulation in ns3 for ccn
-only test in ns-3.18.1
+ccncaching is a extension of ns-3 for ccn
+it only test in ns-3.18.1
 
-Installation
+#Installation ns-3.18.1
 
-1、download ns-3.18.1:
+##Download ns-3.18.1 
 
-`wget https://www.nsnam.org/release/ns-allinone-3.18.1.tar.bz2`
+```shell
+$ wget https://www.nsnam.org/release/ns-allinone-3.18.1.tar.bz2
 
-`tar -xvf ns-allinone-3.18.1.tar.bz`
+$ tar -xvf ns-allinone-3.18.1.tar.bz
 
-`cd ns-allinone-3.18.1`
+$ cd ns-allinone-3.18.1
+```
 
-vi ns-3.18.1/src/point-to-point/model/point-to-point-net-device.cc +603
+## Modify point-to-point module
+```shell
+$ vi ns-3.18.1/src/point-to-point/model/point-to-point-net-device.cc +603
+```
 
-add ccn protocol support code as follows
-`uint16_t
+You should add ccn protocol support code as follows
+```cpp
+uint16_t
 PointToPointNetDevice::PppToEther (uint16_t proto)
 {
   switch(proto)
@@ -41,13 +47,14 @@ PointToPointNetDevice::EtherToPpp (uint16_t proto)
     }
   return 0;
 }
-`
+```
 
+```shell
 vi ns-3.18.1/src/point-to-point/model/ppp-header.cc +70
-
-add ccn support in PppHeader::Print function!
-
-`void
+```
+Add ccn support in PppHeader::Print function!
+```cpp
+void
 PppHeader::Print (std::ostream &os) const
 {
   std::string proto;
@@ -68,28 +75,34 @@ PppHeader::Print (std::ostream &os) const
     }
   os << "Point-to-Point Protocol: " << proto;
 }
-`
-
-`./build.py`
-
-
-2.download ccncaching
-
-`cd ns-3.18.1/src/`
-
-`git clone https://github.com/melon-li/ccncaching.git`
+```
+##Build ns-3
+Run the command as follows:
+```shell
+$ ./build.py
+```
 
 
-3.modify point-to-point model
+#Install ccncaching module
 
-3.configure and make ns3
+##Download ccncaching source code
+```shell
+$ cd ns-3.18.1/src/
+```
 
-`cd ../../`
-
-`CXXFLAGS="-std=c++11" LINKFLAGS="-lbf -lpthread" ./waf configure --enable-test`
-
-`./waf`
+```shell
+$ git clone https://github.com/melon-li/ccncaching.git
+```
 
 
-if there is not libbf library, please install it as libbf github wifi
-https://github.com/mavam/libbf
+
+
+##configure and make it
+
+```shell
+$ cd ../../
+$ CXXFLAGS="-std=c++11" LINKFLAGS="-lbf -lpthread" ./waf configure --enable-test
+$ ./waf
+```
+#Note
+If there is not libbf library, please install it as [libbf github wiki](https://github.com/mavam/libbf)
